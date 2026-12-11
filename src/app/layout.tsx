@@ -1,23 +1,10 @@
 import type { Metadata } from 'next';
-import { Noto_Sans, Plus_Jakarta_Sans } from 'next/font/google';
 import { CartCheckoutDrawer } from '@/components/CartCheckoutDrawer';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { StoreProvider } from '@/context/StoreContext';
 import { BRAND } from '@/data/brand';
 import './globals.css';
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-plus-jakarta',
-  weight: ['400', '500', '600', '700', '800'],
-});
-
-const notoSans = Noto_Sans({
-  subsets: ['cyrillic', 'latin'],
-  variable: '--font-noto-sans',
-  weight: ['400', '500', '600', '700', '800'],
-});
 
 export const metadata: Metadata = {
   title: `${BRAND.name} | Компьютер, Цахилгаан бараа ба Бичиг хэрэг — ${BRAND.domain}`,
@@ -33,7 +20,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="mn" className={`${plusJakarta.variable} ${notoSans.variable}`}>
+    <html lang="mn">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
       <body className="min-h-screen antialiased">
         <StoreProvider>
           <SiteHeader />

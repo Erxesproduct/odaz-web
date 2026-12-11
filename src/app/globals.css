@@ -13,6 +13,6 @@
       radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.08) 0px, transparent 55%);
     background-attachment: fixed;
     color: #0f172a;
-    font-family: var(--font-noto-sans), var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+    font-family: 'Noto Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 }
