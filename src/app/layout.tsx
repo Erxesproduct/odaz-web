@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Noto_Sans, Plus_Jakarta_Sans } from 'next/font/google';
+import { CartCheckoutDrawer } from '@/components/CartCheckoutDrawer';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { StoreProvider } from '@/context/StoreContext';
@@ -38,6 +39,7 @@ export default function RootLayout({
           <SiteHeader />
           <div className="min-h-[70vh]">{children}</div>
           <SiteFooter />
+          <CartCheckoutDrawer />
         </StoreProvider>
       </body>
     </html>
