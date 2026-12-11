@@ -14,7 +14,7 @@ export function ProductCard({ product, onSelect, onAddToCart }: ProductCardProps
   const discountPct = getDiscountPercent(product);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/95 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-400 hover:bg-white hover:shadow-lg">
       <button
         type="button"
         onClick={() => onSelect(product)}
@@ -50,11 +50,7 @@ export function ProductCard({ product, onSelect, onAddToCart }: ProductCardProps
           </h3>
         </button>
 
-        <p className="mt-1.5 line-clamp-2 text-xs text-slate-500">
-          {product.shortDescription}
-        </p>
-
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pt-3">
           <div className="flex items-baseline gap-2">
             <span className="text-base font-extrabold text-blue-900">
               {formatMNT(product.priceMnt)}
